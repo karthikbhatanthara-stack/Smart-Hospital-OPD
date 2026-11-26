@@ -1,0 +1,33 @@
+{
+  "name": "smart-hospital-opd-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Express + MySQL + Socket.IO backend for the Smart Hospital OPD & Queue Management System",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "db:check": "node src/db/checkConnection.js",
+    "db:setup": "node scripts/applySql.js schema.sql && node scripts/applySql.js seed.sql",
+    "test": "node --test tests/*.test.js",
+    "test:api": "node --test tests/api.test.js",
+    "test:sockets": "node --test tests/sockets.test.js",
+    "test:e2e": "node scripts/e2e.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "mysql2": "^3.11.5",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
+  }
+}
